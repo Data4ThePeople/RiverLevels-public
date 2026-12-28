@@ -98,8 +98,8 @@ def main():
     years = range(FIRST_YEAR, TODAY.year + 1)
     for y in years:
         p = RAWDIR / f"lobith_Q_{y}.json.gz"
-        if args.refresh or not p.exists():
-            if not args.refresh:
+        if args.refresh or (args.recent and y >= TODAY.year - 1) or not p.exists():
+            if not (args.refresh or args.recent):
                 raise SystemExit(f"missing raw cache {p}; run with --refresh")
             download(s, y, p)
         require_cache(p)

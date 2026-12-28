@@ -99,7 +99,7 @@ def parse_hist(path):
     return out
 
 
-def fetch_tel(s, code, y0, today, refresh):
+def fetch_tel(s, code, y0, today, refresh, recent=False):
     """Telemetry year files, requested one calendar year at a time."""
     paths = []
     for y in range(y0, today.year + 1):
@@ -107,7 +107,7 @@ def fetch_tel(s, code, y0, today, refresh):
         b = min(dt.date(y, 12, 31), today)
         # the current year is always re-downloaded on --refresh; past years too
         paths.append(fetch_to(s, RAWDIR / f"telemetry_{code}_{y}.xml",
-                              f"{BASE}/DadosHidrometeorologicos", refresh,
+                              f"{BASE}/DadosHidrometeorologicos", refresh or (recent and y >= today.year - 1),
                               params=dict(codEstacao=code, dataInicio=a.strftime("%d/%m/%Y"),
                                           dataFim=b.strftime("%d/%m/%Y")), pause=1.0))
     return paths
@@ -127,23 +127,25 @@ def parse_tel(paths):
 
 
 def main():
-    args = parse_args(__doc__)
+    args = parse_args(__doc__, lambda p: p.add_argument(
+        "--recent", action="store_true",
+        help="weekly update: the daily record again, but telemetry for this year and last year only"))
     s = session()
     today = dt.date.today()
-    if not args.refresh:
+    if not (args.refresh or args.recent):
         # offline rebuild: the newest cached telemetry year defines "today"
         cached = sorted(RAWDIR.glob("telemetry_*_*.xml"))
         if cached:
             today = dt.date(max(int(p.stem.split("_")[-1]) for p in cached), 12, 31)
     for gid, code, river, name in GAUGES:
-        inv, hist = fetch(s, code, args.refresh, today)
+        inv, hist = fetch(s, code, args.refresh or args.recent, today)
         meta_inv = next(rows(inv, "Table"))
         h = parse_hist(hist)
         hist_last = max(h)
         y0 = hist_last.year - 1  # one year of overlap to check the telemetry datum
         if code == "14990000":
             y0 = 2001  # ANA inventory: Manaus telemetry since 2001-06; use the full overlap for the join check
-        tel = parse_tel(fetch_tel(s, code, y0, today, args.refresh))
+        tel = parse_tel(fetch_tel(s, code, y0, today, args.refresh, args.recent))
 
         notes = []
         # overlap check between historic and telemetry

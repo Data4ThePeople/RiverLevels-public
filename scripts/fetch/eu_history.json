@@ -8,7 +8,7 @@
       {"date": "1960-2026", "fact": "Neighbor comparison (hyd1d_stepscan.py) found no gauge-zero step of 15 cm or more; the relation to nearby gauges drifts by about 10 to 20 cm over decades, consistent with riverbed change.", "source": "scripts/fetch/hyd1d_stepscan.py"},
       {"date": "1960-2025", "fact": "hyd1d says its daily values through 2025 are validated; values from 2026 are not officially validated.", "source": "https://hyd1d.bafg.de/reference/df.gauging_data.html"}
     ],
-    "public_notes": "The level is measured against a fixed mark at the gauge, not the riverbed, so it is not the water depth. Values from 2026 are raw readings that have not been checked yet, and August 11 to September 14, 2026 is missing."
+    "public_notes": "The level is measured against a fixed mark at the gauge, not the riverbed, so it is not the water depth. Values from 2026 are raw readings that have not been checked yet."
   },
   "rhine-kaub": {
     "measurement_history": [
@@ -22,7 +22,7 @@
       {"date": "2023-01-01", "fact": "The official equivalent low-water level (GlW) at Kaub is 77 cm for 2023 to 2031; the earlier value (GlW 2012) was 78 cm.", "source": "https://www.ccr-zkr.org/12030100-en.html"},
       {"date": "1969-2026", "fact": "Neighbor comparison (hyd1d_stepscan.py) found no gauge-zero step.", "source": "scripts/fetch/hyd1d_stepscan.py"}
     ],
-    "public_notes": "The Kaub reading is measured against a fixed mark, not the riverbed, so it is not the depth of the river, and it can go below zero. The river's low-water level here has dropped about 45 cm since the 1930s at the same flow, so old and new lows are not exactly equal conditions. Values from 2026 are unchecked raw readings, and August 11 to September 14, 2026 is missing."
+    "public_notes": "The Kaub reading is measured against a fixed mark, not the riverbed, so it is not the depth of the river, and it can go below zero. The river's low-water level here has dropped about 45 cm since the 1930s at the same flow, so old and new lows are not exactly equal conditions. Values from 2026 are unchecked raw readings."
   },
   "rhine-ruhrort": {
     "measurement_history": [
@@ -32,7 +32,7 @@
       {"date": "1960-2026", "fact": "Neighbor comparison (hyd1d_stepscan.py) found no gauge-zero step. Nearby Koeln, Bonn and Rees each jump about 100 cm in November 1979; Ruhrort does not.", "source": "scripts/fetch/hyd1d_stepscan.py"},
       {"date": "current", "fact": "PEGELONLINE notes that discharge cannot currently be computed below 120 cm.", "source": "https://www.pegelonline.wsv.de/webservices/rest-api/v2/stations/2770010.json"}
     ],
-    "public_notes": "The level is measured against a fixed mark, not the riverbed. The riverbed between Ruhrort and Emmerich dropped over the 20th century, partly because coal and salt mining made the ground sink, so compare old and new lows with care. Values from 2026 are unchecked raw readings, and August 11 to September 14, 2026 is missing."
+    "public_notes": "The level is measured against a fixed mark, not the riverbed. The riverbed between Ruhrort and Emmerich dropped over the 20th century, partly because coal and salt mining made the ground sink, so compare old and new lows with care. Values from 2026 are unchecked raw readings."
   },
   "elbe-dresden": {
     "measurement_history": [
@@ -41,7 +41,7 @@
       {"date": "current", "fact": "The gauge is at the Augustus Bridge and is read automatically by the federal waterway agency.", "source": "https://www.dresden.de/de/stadtraum/umwelt/umwelt/messwerte-online/Pegelstaende_und_Alarmstufen.php"},
       {"date": "1960-2026", "fact": "Neighbor comparison (hyd1d_stepscan.py) found no gauge-zero step.", "source": "scripts/fetch/hyd1d_stepscan.py"}
     ],
-    "public_notes": "The level is measured against a fixed mark, not the riverbed, so it is not the water depth. A 1996 federal study found the Elbe bed near Dresden wore down fastest around 1890 to 1904 and has changed little since the 1930s. Values from 2026 are unchecked raw readings, and August 11 to September 14, 2026 is missing."
+    "public_notes": "The level is measured against a fixed mark, not the riverbed, so it is not the water depth. A 1996 federal study found the Elbe bed near Dresden wore down fastest around 1890 to 1904 and has changed little since the 1930s. Values from 2026 are unchecked raw readings."
   },
   "elbe-magdeburg": {
     "measurement_history": [
@@ -49,14 +49,14 @@
       {"date": "1898-2004", "fact": "Magdeburg (km 326) is one of the Elbe reaches where the riverbed has eroded, up to about 2 cm a year at the worst spots.", "source": "https://doi.bafg.de/KLIWAS/2014/Kliwas_Binnenelbe.pdf"},
       {"date": "1960-2026", "fact": "Neighbor comparison (hyd1d_stepscan.py) found shifts of 20 to 50 cm against Barby and Rothensee in the 1960s and later, but they track river flow, not a single date; no gauge-zero step identified.", "source": "scripts/fetch/hyd1d_stepscan.py"}
     ],
-    "public_notes": "The level is measured against a fixed mark, not the riverbed. The riverbed near Magdeburg has eroded over the past century, so compare old and new lows with care. Values from 2026 are unchecked raw readings, and August 11 to September 14, 2026 is missing."
+    "public_notes": "The level is measured against a fixed mark, not the riverbed. The riverbed near Magdeburg has eroded over the past century, so compare old and new lows with care. Values from 2026 are unchecked raw readings."
   },
   "elbe-wittenberge": {
     "measurement_history": [
       {"date": "not found", "fact": "Start of readings, early reading method and gauge-zero history: not found. The hyd1d record used here starts 1960-01-01.", "source": "https://hyd1d.bafg.de/reference/df.gauging_data.html"},
       {"date": "1960-2026", "fact": "Neighbor comparison (hyd1d_stepscan.py) found no gauge-zero step.", "source": "scripts/fetch/hyd1d_stepscan.py"}
     ],
-    "public_notes": "The level is measured against a fixed mark, not the riverbed, so it is not the water depth. Values from 2026 are unchecked raw readings, and August 11 to September 14, 2026 is missing."
+    "public_notes": "The level is measured against a fixed mark, not the riverbed, so it is not the water depth. Values from 2026 are unchecked raw readings."
   },
   "rhine-lobith": {
     "measurement_history": [

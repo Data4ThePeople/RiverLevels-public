@@ -30,6 +30,16 @@ gauge's JSON says which.
 unit conversion. Gaps stay gaps. Any datum adjustment is applied at build
 time from a documented offset and disclosed on the page.
 
+**Weekly update.** `scripts/weekly.sh` downloads every source again about once
+a week and checks each gauge against the last published version
+(`scripts/refresh.py`). A source that does not answer keeps its last version.
+Two groups of gauges keep recent days that the publisher no longer lists:
+Canada, whose recent feed covers about 18 months, and Brazil, whose historic
+record can list a new month with most days still blank (up to 62 days). Any
+other gauge that loses more than 5 days, or that shows a new reading more than
+25% of its record's range above its highest or below its lowest reading, keeps
+its last version until a person has looked. Added December 28, 2026.
+
 **Partial days.** A day is kept only once it has ended. Each fetch records
 the date of its last real download in `data/raw/.downloaded/<script>.txt`,
 and any reading dated on or after that date is dropped, because a mean of
@@ -78,7 +88,8 @@ the processed files stay as published.
   documented).
 - Kaub shows reference lines at 150 cm (about what a barge needs to load
   fully, Reuters, August 24, 2026), 77 cm (the official equivalent low-water
-  level for 2023 to 2031, CCNR Resolution 2022-II-19) and 40 cm. Until
+  level, in force since January 1, 2023, from the gauge's PEGELONLINE page,
+  https://www.pegelonline.wsv.de/gast/stammdaten?pegelnr=25700100) and 40 cm. Until
   October 20, 2026 the page showed 78 cm (the 2012 value) labeled "barges
   start to load lighter", which no source supported.
 
@@ -398,37 +409,37 @@ plain-language notes. Shares below are of the days with a value.
 | Gauge | Flow station | Kind | Record | Days | Measured / provisional / estimated | Unit |
 |---|---|---|---|---|---|---|
 | amazon-manacapuru | Manacapuru (same station) | river flow | 1972-01-02 to 2026-04-30 | 19,731 | 95% / 4% / 1% | m3/s |
-| amazon-obidos | Óbidos (same station) | river flow | 1968-01-01 to 2026-05-31 | 20,950 | 95% / 4% / 1% | m3/s |
-| amazon-tabatinga | Tabatinga (same station) | river flow | 1995-01-01 to 2026-05-31 | 11,452 | 89% / 8% / 3% | m3/s |
-| colorado-lake-mead | Lake Mead Hoover Dam and Powerplant Daily Lake/Reservoir Release - Total-cfs Time Series Data (same station) | dam release | 1934-04-01 to 2026-10-19 | 33,805 | 99% / 1% / 0% | cfs |
-| colorado-lake-powell | Lake Powell Glen Canyon Dam and Powerplant Daily Lake/Reservoir Release - Total-cfs Time Series Data (same station) | dam release | 1963-03-14 to 2026-10-19 | 23,231 | 98% / 2% / 0% | cfs |
-| danube-hofkirchen | Hofkirchen (same station) | river flow | 1900-11-01 to 2026-10-19 | 46,009 | 99% / 1% / 0% | m3/s |
+| amazon-obidos | Óbidos (same station) | river flow | 1968-01-01 to 2026-08-31 | 21,012 | 95% / 4% / 1% | m3/s |
+| amazon-tabatinga | Tabatinga (same station) | river flow | 1995-01-01 to 2026-08-31 | 11,544 | 89% / 8% / 3% | m3/s |
+| colorado-lake-mead | Lake Mead Hoover Dam and Powerplant Daily Lake/Reservoir Release - Total-cfs Time Series Data (same station) | dam release | 1934-04-01 to 2026-12-27 | 33,874 | 99% / 1% / 0% | cfs |
+| colorado-lake-powell | Lake Powell Glen Canyon Dam and Powerplant Daily Lake/Reservoir Release - Total-cfs Time Series Data (same station) | dam release | 1963-03-14 to 2026-12-22 | 23,295 | 98% / 2% / 0% | cfs |
+| danube-hofkirchen | Hofkirchen (same station) | river flow | 1900-11-01 to 2026-12-27 | 46,078 | 99% / 1% / 0% | m3/s |
 | danube-kienstock | Kienstock (same station) | river flow | 1978-01-01 to 2023-12-31 | 16,801 | 85% / 0% / 15% | m3/s |
-| danube-pfelling | Pfelling (same station) | river flow | 1925-11-01 to 2026-10-19 | 36,877 | 99% / 1% / 0% | m3/s |
+| danube-pfelling | Pfelling (same station) | river flow | 1925-11-01 to 2026-12-27 | 36,946 | 99% / 1% / 0% | m3/s |
 | darling-bourke | DARLING@BOURKE TOWN (same station) | river flow | 1895-02-02 to 2026-10-19 | 19,970 | 98% / 1% / 1% | m3/s |
-| fraser-hope | FRASER RIVER AT HOPE (same station) | river flow | 1912-03-01 to 2026-10-19 | 41,839 | 95% / 1% / 4% | m3/s |
-| fraser-mission | FRASER RIVER AT HOPE (Hope, 68 km upstream) | river flow | 1912-03-01 to 2026-10-19 | 41,839 | 95% / 1% / 4% | m3/s |
-| fraser-shelley | FRASER RIVER AT SHELLEY (same station) | river flow | 1950-05-01 to 2026-10-19 | 27,925 | 59% / 1% / 40% | m3/s |
+| fraser-hope | FRASER RIVER AT HOPE (same station) | river flow | 1912-03-01 to 2026-12-27 | 41,916 | 95% / 2% / 4% | m3/s |
+| fraser-mission | FRASER RIVER AT HOPE (Hope, 68 km upstream) | river flow | 1912-03-01 to 2026-12-27 | 41,916 | 95% / 2% / 4% | m3/s |
+| fraser-shelley | FRASER RIVER AT SHELLEY (same station) | river flow | 1950-05-01 to 2026-12-27 | 27,993 | 58% / 2% / 40% | m3/s |
 | lena-kyusyur | Lena at Kyusyur (same station) | river flow | 1936-01-01 to 2026-01-17 | 32,701 | 91% / 9% / 0% | m3/s |
 | mississippi-helena | MISSISSIPPI RIVER AT HELENA, AR (same station) | river flow | 1928-01-01 to 1977-09-29 | 18,170 | 100% / 0% / 0% | cfs |
-| mississippi-memphis | MISSISSIPPI RIVER AT MEMPHIS, TN (same station) | river flow | 1933-01-01 to 2026-10-19 | 26,954 | 100% / 0.3% / 0.1% | cfs |
-| mississippi-stlouis | Mississippi River at St. Louis, MO (same station) | river flow | 1861-01-01 to 2026-10-19 | 60,189 | 100% / 0.2% / 0.2% | cfs |
-| mississippi-vicksburg | Mississippi River @ Vicksburg, MS (same station) | river flow | 1901-01-02 to 2026-10-19 | 45,942 | 100% / 0% / 0% | cfs |
-| missouri-bismarck | MISSOURI RIVER AT BISMARCK, ND (same station) | river flow | 1927-10-01 to 2026-10-19 | 36,027 | 89% / 1% / 11% | cfs |
-| missouri-hermann | Missouri River at Hermann, MO (same station) | river flow | 1928-10-01 to 2026-10-19 | 35,809 | 98% / 0.1% / 2% | cfs |
-| murray-albury | MURRAY @ DOCTORS PNT (Doctors Point, 4 km downstream) | river flow | 1929-11-02 to 2026-10-19 | 32,665 | 77% / 21% / 2% | m3/s |
+| mississippi-memphis | MISSISSIPPI RIVER AT MEMPHIS, TN (same station) | river flow | 1933-01-01 to 2026-12-27 | 27,023 | 100% / 0.3% / 0.1% | cfs |
+| mississippi-stlouis | Mississippi River at St. Louis, MO (same station) | river flow | 1861-01-01 to 2026-12-27 | 60,260 | 100% / 0.1% / 0.2% | cfs |
+| mississippi-vicksburg | Mississippi River @ Vicksburg, MS (same station) | river flow | 1901-01-02 to 2026-12-27 | 46,011 | 100% / 0% / 0% | cfs |
+| missouri-bismarck | MISSOURI RIVER AT BISMARCK, ND (same station) | river flow | 1927-10-01 to 2026-12-27 | 36,096 | 89% / 0.2% / 11% | cfs |
+| missouri-hermann | Missouri River at Hermann, MO (same station) | river flow | 1928-10-01 to 2026-12-27 | 35,878 | 98% / 0.3% / 2% | cfs |
+| murray-albury | MURRAY @ DOCTORS PNT (Doctors Point, 4 km downstream) | river flow | 1929-11-02 to 2026-12-27 | 32,734 | 77% / 21% / 2% | m3/s |
 | murray-euston | MURRAY @ EUSTON (same station) | river flow | 1975-08-29 to 2026-10-19 | 18,678 | 93% / 1% / 5% | m3/s |
-| murray-swanhill | MURRAY @ SWAN HILL (same station) | river flow | 1974-11-14 to 2026-10-19 | 18,968 | 94% / 2% / 4% | m3/s |
+| murray-swanhill | MURRAY @ SWAN HILL (same station) | river flow | 1974-11-14 to 2026-12-27 | 19,037 | 94% / 2% / 4% | m3/s |
 | ob-salekhard | Ob at Salekhard (same station) | river flow | 1936-01-01 to 2025-12-10 | 32,792 | 77% / 23% / 0% | m3/s |
-| ohio-cairo | OHIO RIVER AT OLMSTED, IL (Olmsted, about 17 river miles upstream) | river flow | 2013-03-01 to 2026-10-19 | 4,968 | 62% / 15% / 24% | cfs |
-| ohio-cincinnati | OHIO RIVER AT MARKLAND DAM NEAR WARSAW, KY (Markland Dam, about 61 river miles downstream) | river flow | 1970-05-01 to 2026-10-19 | 20,621 | 97% / 2% / 2% | cfs |
-| ohio-louisville | OHIO RIVER AT LOUISVILLE, KY (same station) | river flow | 1928-01-01 to 2026-10-19 | 36,066 | 95% / 1% / 3% | cfs |
-| parana-corrientes | Corrientes (same station) | river flow | 1904-01-01 to 2026-10-19 | 43,688 | 100% / 0% / 0% | m3/s |
+| ohio-cairo | OHIO RIVER AT OLMSTED, IL (Olmsted, about 17 river miles upstream) | river flow | 2013-03-01 to 2026-12-27 | 5,034 | 61% / 16% / 23% | cfs |
+| ohio-cincinnati | OHIO RIVER AT MARKLAND DAM NEAR WARSAW, KY (Markland Dam, about 61 river miles downstream) | river flow | 1970-05-01 to 2026-12-27 | 20,695 | 98% / 0.2% / 2% | cfs |
+| ohio-louisville | OHIO RIVER AT LOUISVILLE, KY (same station) | river flow | 1928-01-01 to 2026-12-27 | 36,132 | 95% / 2% / 3% | cfs |
+| parana-corrientes | Corrientes (same station) | river flow | 1904-01-01 to 2026-12-27 | 43,757 | 100% / 0% / 0% | m3/s |
 | parana-parana | Paraná (same station) | river flow | 2015-07-21 to 2026-10-19 | 2,930 | 100% / 0% / 0% | m3/s |
 | parana-posadas | Posadas (same station) | river flow | 1970-01-01 to 2017-09-08 | 17,342 | 100% / 0% / 0% | m3/s |
-| parana-rosario | Rosario (same station) | river flow | 2015-07-21 to 2026-10-19 | 2,945 | 100% / 0% / 0% | m3/s |
-| rhine-lobith | Lobith (Bovenrijn, Tolkamer) (same station) | river flow | 1901-01-01 to 2026-10-19 | 45,945 | 14% / 86% / 0% | m3/s |
-| seine-paris | La Seine à Paris - Austerlitz (same station) | river flow | 1900-01-02 to 2026-10-19 | 46,169 | 98% / 2% / 0.0% | L/s |
+| parana-rosario | Rosario (same station) | river flow | 2015-07-21 to 2026-12-27 | 3,014 | 100% / 0% / 0% | m3/s |
+| rhine-lobith | Lobith (Bovenrijn, Tolkamer) (same station) | river flow | 1901-01-01 to 2026-12-27 | 46,014 | 14% / 86% / 0% | m3/s |
+| seine-paris | La Seine à Paris - Austerlitz (same station) | river flow | 1900-01-02 to 2026-12-27 | 46,238 | 98% / 2% / 0.0% | L/s |
 | yenisei-igarka | Yenisey at Igarka (same station) | river flow | 1936-01-01 to 2026-01-31 | 30,402 | 76% / 24% / 0% | m3/s |
 
 **On the page.** Each gauge with flow shows a dial (lowest to highest daily
@@ -861,13 +872,14 @@ https://cran.r-project.org/package=hyd1d. Help page for the data:
 https://hyd1d.bafg.de/reference/df.gauging_data.html. The code repository moved
 from GitHub to https://gitlab.opencode.de/bafg-bund/hyd1d in version 0.5.5.
 
-**Version and vintage.** Our copy has HTTP Last-Modified Tue, 11 Aug 2026
-04:43 GMT and runs to 2026-08-10 for every gauge. The package (0.5.5, published
+**Version and vintage.** Our copy was downloaded December 28, 2026, and has
+every day of 2026 so far for our six gauges. The package (0.5.5, published
 2026-08-19) adds one validated year per release; the NEWS file lists validated
-imports for 2022, 2023, 2024 and 2025. Between releases a daily job is meant to
-append recent days from PEGELONLINE, but this file stopped at August 10, 2026.
+imports for 2022, 2023, 2024 and 2025. Between releases a daily job appends
+recent days from PEGELONLINE. The file stalled at August 10, 2026 for a time and
+has since been filled in.
 
-**Coverage.** 1960-01-01 to 2026-08-10 for most gauges; Kaub starts
+**Coverage.** 1960-01-01 to the latest days for most gauges; Kaub starts
 1969-11-01. Our six gauges have no missing days inside that span. The help page
 says data from 1960-01-01 to 2025-12-31 "are validated and were queried from
 (WISKI7)-database". Days after 2025-12-31 are "continuously collected from"
@@ -917,9 +929,9 @@ So a record low today and a record low in the 1960s are not the same flow.
 **Suppressed, censored or masked values.** None found.
 
 **Missing data.** No missing-value code. No empty values for our six gauges.
-The file ends 2026-08-10 and the PEGELONLINE window starts 31 days before
-each download, so August 11 to September 14, 2026 is missing. We leave it as a
-gap.
+August 11 to September 14, 2026 was missing in our October 2026 download. The
+publisher has since added those days, and they are in our data from December
+28, 2026.
 
 **Revisions.** Yes. Raw recent days are replaced each year when the validated
 year is imported. We refresh the whole file.

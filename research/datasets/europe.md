@@ -27,13 +27,14 @@ https://cran.r-project.org/package=hyd1d. Help page for the data:
 https://hyd1d.bafg.de/reference/df.gauging_data.html. The code repository moved
 from GitHub to https://gitlab.opencode.de/bafg-bund/hyd1d in version 0.5.5.
 
-**Version and vintage.** Our copy has HTTP Last-Modified Tue, 11 Aug 2026
-04:43 GMT and runs to 2026-08-10 for every gauge. The package (0.5.5, published
+**Version and vintage.** Our copy was downloaded December 28, 2026, and has
+every day of 2026 so far for our six gauges. The package (0.5.5, published
 2026-08-19) adds one validated year per release; the NEWS file lists validated
-imports for 2022, 2023, 2024 and 2025. Between releases a daily job is meant to
-append recent days from PEGELONLINE, but this file stopped at August 10, 2026.
+imports for 2022, 2023, 2024 and 2025. Between releases a daily job appends
+recent days from PEGELONLINE. The file stalled at August 10, 2026 for a time and
+has since been filled in.
 
-**Coverage.** 1960-01-01 to 2026-08-10 for most gauges; Kaub starts
+**Coverage.** 1960-01-01 to the latest days for most gauges; Kaub starts
 1969-11-01. Our six gauges have no missing days inside that span. The help page
 says data from 1960-01-01 to 2025-12-31 "are validated and were queried from
 (WISKI7)-database". Days after 2025-12-31 are "continuously collected from"
@@ -83,9 +84,9 @@ So a record low today and a record low in the 1960s are not the same flow.
 **Suppressed, censored or masked values.** None found.
 
 **Missing data.** No missing-value code. No empty values for our six gauges.
-The file ends 2026-08-10 and the PEGELONLINE window starts 31 days before
-each download, so August 11 to September 14, 2026 is missing. We leave it as a
-gap.
+August 11 to September 14, 2026 was missing in our October 2026 download. The
+publisher has since added those days, and they are in our data from December
+28, 2026.
 
 **Revisions.** Yes. Raw recent days are replaced each year when the validated
 year is imported. We refresh the whole file.

@@ -30,6 +30,16 @@ gauge's JSON says which.
 unit conversion. Gaps stay gaps. Any datum adjustment is applied at build
 time from a documented offset and disclosed on the page.
 
+**Weekly update.** `scripts/weekly.sh` downloads every source again about once
+a week and checks each gauge against the last published version
+(`scripts/refresh.py`). A source that does not answer keeps its last version.
+Two groups of gauges keep recent days that the publisher no longer lists:
+Canada, whose recent feed covers about 18 months, and Brazil, whose historic
+record can list a new month with most days still blank (up to 62 days). Any
+other gauge that loses more than 5 days, or that shows a new reading more than
+25% of its record's range above its highest or below its lowest reading, keeps
+its last version until a person has looked. Added December 28, 2026.
+
 **Partial days.** A day is kept only once it has ended. Each fetch records
 the date of its last real download in `data/raw/.downloaded/<script>.txt`,
 and any reading dated on or after that date is dropped, because a mean of
@@ -78,7 +88,8 @@ the processed files stay as published.
   documented).
 - Kaub shows reference lines at 150 cm (about what a barge needs to load
   fully, Reuters, August 24, 2026), 77 cm (the official equivalent low-water
-  level for 2023 to 2031, CCNR Resolution 2022-II-19) and 40 cm. Until
+  level, in force since January 1, 2023, from the gauge's PEGELONLINE page,
+  https://www.pegelonline.wsv.de/gast/stammdaten?pegelnr=25700100) and 40 cm. Until
   October 20, 2026 the page showed 78 cm (the 2012 value) labeled "barges
   start to load lighter", which no source supported.
 

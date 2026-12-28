@@ -13,8 +13,8 @@
   "datum": "ft above gauge datum (1619.64 ft NAVD88)",
   "daily_stat": "mean",
   "first_date": "1897-04-05",
-  "last_date": "2026-10-19",
-  "n_days": 45760,
+  "last_date": "2026-12-27",
+  "n_days": 45829,
   "coverage_by_decade": [
     {
       "decade": 1890,
@@ -110,16 +110,16 @@
     {
       "decade": 2020,
       "share_days": 0.9996,
-      "share_measured": 0.8627,
+      "share_measured": 0.9683,
       "share_estimated": 0.0,
-      "share_provisional": 0.1369
+      "share_provisional": 0.0313
     }
   ],
   "license": "Public domain (US federal government work). Credit: U.S. Geological Survey.",
   "notes": [
     "DATUM BREAK: USGS Water-Supply Paper 1309 says the recorder datum was lowered 4.24 ft to the present datum on 1934-10-01; before that (chain gauge to 1928-10-17, then the recorder) readings were on a datum 4.24 ft higher. The daily values are not adjusted: yearly minimums jump from -2.9 ft in 1934 to +2.4 ft in 1935. Also April 1936 to September 1937 used mostly a wire-weight gauge at a datum 0.47 ft lower. Do not compare levels across 1934 without adding 4.24 ft to the earlier values (we leave them as published).",
     "Flow has been regulated by Garrison Dam (Lake Sakakawea), about 75 miles upstream, since November 1953. Lake Oahe begins downstream; whether its backwater reaches the gauge was not found in USGS reports.",
-    "USGS approval codes in the file: {'A': 45406, 'P': 340, 'A:e': 14}. A (approved) -> measured, P (provisional) -> provisional, any code with 'e' (estimated by USGS) -> estimated, even if approved.",
+    "USGS approval codes in the file: {'A': 45735, 'P': 80, 'A:e': 14}. A (approved) -> measured, P (provisional) -> provisional, any code with 'e' (estimated by USGS) -> estimated, even if approved.",
     "Non-numeric value codes skipped (equipment, ice and similar): none. Dropped 0 fill values.",
     "Daily mean of the gauge's readings for the day, as computed by USGS. In early years the 'daily mean' may rest on one or two staff-gauge readings a day; see measurement_history.",
     "Legacy waterservices.usgs.gov endpoint; USGS plans to retire it in favor of api.waterdata.usgs.gov, so this URL may need to change.",

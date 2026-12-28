@@ -13,8 +13,8 @@
   "datum": "m above station datum (ASSUMED DATUM)",
   "daily_stat": "mean",
   "first_date": "2011-01-01",
-  "last_date": "2026-10-19",
-  "n_days": 5438,
+  "last_date": "2026-12-27",
+  "n_days": 5506,
   "coverage_by_decade": [
     {
       "decade": 2010,
@@ -25,18 +25,18 @@
     },
     {
       "decade": 2020,
-      "share_days": 0.9734,
-      "share_measured": 0.8192,
+      "share_days": 0.9738,
+      "share_measured": 0.7971,
       "share_estimated": 0.0,
-      "share_provisional": 0.1542
+      "share_provisional": 0.1767
     }
   ],
   "license": "Open Government Licence - Canada. Contains information licensed under the Open Government Licence - Canada (Environment and Climate Change Canada).",
   "notes": [
     "Upper Fraser above Prince George; no dam on the Fraser main stem upstream.",
     "Archived daily means (HYDAT): 2011-01-01 to 2025-10-01. Rows with no water level (discharge only or blank): 22523. Level symbols: {'none': 4915, 'Partial Day': 140}. Estimated (E) -> estimated. Ice (B), partial day (A) and other symbols keep 'measured' but are counted here; ice can raise winter levels.",
-    "Datum check: on 195 days found in both HYDAT and the real-time record, our daily mean of the 5-minute readings minus the HYDAT daily mean was median +0.000 m (range -0.002 to +0.001).",
-    "After HYDAT ends: 5-minute real-time readings (2025-03-20 to 2026-10-20 UTC; rows by source {'wateroffice': 166663}) averaged into 383 daily means by local standard time day. A day counts only with readings in at least 20 of its 24 hours; 1 days left out. Approval of the readings: {'Provisional/Provisoire': 110388, 'Final/Finales': 56275}. A day whose readings are all 'Final' is 'measured', otherwise 'provisional'. Symbols: {'none': 166663}.",
+    "Datum check: on 126 days found in both HYDAT and the real-time record, our daily mean of the 5-minute readings minus the HYDAT daily mean was median +0.000 m (range -0.001 to +0.001).",
+    "After HYDAT ends: 5-minute real-time readings (2025-05-28 to 2026-12-28 UTC; rows by source {'wateroffice': 166556}) averaged into 451 daily means by local standard time day. A day counts only with readings in at least 20 of its 24 hours; 2 days left out. Approval of the readings: {'Provisional/Provisoire': 130189, 'Final/Finales': 36367}. A day whose readings are all 'Final' is 'measured', otherwise 'provisional'. Symbols: {'none': 166556}.",
     "Station: FRASER RIVER AT SHELLEY, status Active, vertical datum field: ASSUMED DATUM.",
     "Levels rounded to 0.001 m (the published precision); the API returns float noise such as 2.318000078201294."
   ],

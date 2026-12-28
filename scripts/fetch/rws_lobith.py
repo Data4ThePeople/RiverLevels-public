@@ -93,7 +93,7 @@ def main():
     t0 = time.time()
     for y in years:
         p = RAWDIR / f"lobith_WATHTE_{y}.json.gz"
-        if args.refresh:
+        if args.refresh or (args.recent and y >= TODAY.year - 1):
             download(s, y, p)
         require_cache(p)
     if args.refresh:

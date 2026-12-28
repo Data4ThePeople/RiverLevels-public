@@ -23,6 +23,8 @@ QUALITIES = ("measured", "provisional", "estimated")
 def parse_args(doc: str) -> argparse.Namespace:
     p = argparse.ArgumentParser(description=doc)
     p.add_argument("--refresh", action="store_true", help="download raw files again")
+    p.add_argument("--recent", action="store_true",
+                   help="weekly update: where files are kept by year, download only this year and last year")
     return p.parse_args()
 
 

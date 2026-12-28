@@ -52,7 +52,13 @@ def main():
     args = parse_args(__doc__)
     RAWDIR.mkdir(parents=True, exist_ok=True)
     s = session()
-    coords = fetch(s, f"{BASE}/PegelAktuell/json", RAWDIR / "PegelAktuell.json", args.refresh)
+    # only the station's coordinates come from this list, so a saved copy will do when it is offline
+    # (404 on December 28, 2026)
+    try:
+        coords = fetch(s, f"{BASE}/PegelAktuell/json", RAWDIR / "PegelAktuell.json", args.refresh)
+    except Exception as e:
+        print(f"  station list not refreshed, using the saved copy: {e!r}"[:200])
+        coords = fetch(s, "", RAWDIR / "PegelAktuell.json", False)
     f1 = fetch(s, f"{BASE}/MessstellenExtraData/owf?id={HZB}&file=1", RAWDIR / f"{HZB}_file1.csv", args.refresh)
     f5 = fetch(s, f"{BASE}/MessstellenExtraData/owf?id={HZB}&file=5", RAWDIR / f"{HZB}_file5.csv", args.refresh)
     stamm = f1.read_bytes().decode("latin1")

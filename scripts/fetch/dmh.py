@@ -19,9 +19,14 @@ The processed file is written only when the cache reaches the oldest page
 
 --refresh is ignored for old pages on purpose (the archive does not change);
 it only re-downloads page 1.
+
+--recent is the weekly update: it reads pages from the newest back until one
+reaches a date already in the cache, and saves them under dated file names, so
+no cached page is replaced and no day between two runs is missed.
 """
 from __future__ import annotations
 
+import datetime as dt
 import re
 import time
 
@@ -40,6 +45,7 @@ LICENSE = ("Paraguay DMH-DINAC public web page; no license stated. Credit Direcc
 def extra(p):
     p.add_argument("--max-minutes", type=float, default=30.0, help="stop scraping after this long")
     p.add_argument("--allow-partial", action="store_true", help="write processed file from a partial cache")
+    p.add_argument("--recent", action="store_true", help="download only the days newer than the cache")
     p.add_argument("--pause", type=float, default=0.5, help="seconds between requests")
 
 
@@ -78,6 +84,27 @@ def scrape(s, args):
         if not rows:
             return True
         n += 1
+
+
+def scrape_recent(s, args):
+    def day(x):
+        return dt.datetime.strptime(x, "%d-%m-%Y").date()
+    have = max(day(d) for p in RAWDIR.glob("asuncion_page_*.html") for d, _ in parse_page(p.read_text(encoding="utf-8")))
+    got, oldest = [], None
+    for n in range(1, 61):
+        r = get(s, URL, params=dict(code=CODE, page=n), pause=args.pause, timeout=300)
+        rows = parse_page(r.text)
+        if not rows:
+            raise RuntimeError(f"dmh: page {n} has no rows")
+        got.append(r.text)
+        oldest = min(day(d) for d, _ in rows)
+        if oldest <= have:
+            break
+    else:
+        raise RuntimeError(f"dmh: 60 pages back to {oldest} did not reach the cache ({have})")
+    for n, text in enumerate(got, 1):  # written only once the new days meet the cached ones
+        (RAWDIR / f"asuncion_page_r{dt.date.today():%Y%m%d}_{n:02d}.html").write_text(text, encoding="utf-8")
+    print(f"dmh: {len(got)} new page(s), back to {oldest}; cache had days through {have}")
 
 
 def build(complete, args):
@@ -120,7 +147,11 @@ def build(complete, args):
 def main():
     args = parse_args(__doc__, extra)
     s = session()
-    complete = scrape(s, args)
+    if args.recent:
+        scrape_recent(s, args)
+        complete = True
+    else:
+        complete = scrape(s, args)
     if complete or args.allow_partial:
         build(complete, args)
     else:

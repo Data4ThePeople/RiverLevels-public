@@ -21,12 +21,12 @@
   "USGS computes daily discharge from the gauge's water level through a rating curve (stage-discharge relation), adjusted by shifts after each field measurement, and approves a year of data some months after it ends (USGS).",
   "USGS has only 15-minute flow at Cincinnati itself, from October 2024, so this is the Ohio River at Markland Dam, about 61 river miles downstream, from 1970 (USGS).",
   "Markland is just below a lock and dam; flow passing it is set partly by how the U.S. Army Corps of Engineers operates the dam (USGS, USACE).",
-  "USGS approval codes: {'A': 19643, 'A:e': 373, 'P': 316, 'A:R': 289}. A (approved) is measured, P (provisional) is provisional, and any code with e (estimated) or an ice code is estimated (USGS).",
+  "USGS approval codes: {'A': 19967, 'A:e': 394, 'A:R': 289, 'P': 46}. A (approved) is measured, P (provisional) is provisional, and any code with e (estimated) or an ice code is estimated (USGS).",
   "Skipped 0 days with no number (codes such as Ice or Eqp: none) and 0 negative values (USGS)."
  ],
  "first_date": "1970-05-01",
- "last_date": "2026-10-19",
- "n_days": 20621,
+ "last_date": "2026-12-27",
+ "n_days": 20695,
  "coverage_by_decade": [
   {
    "decade": 1970,
@@ -65,10 +65,10 @@
   },
   {
    "decade": 2020,
-   "share_days": 0.998,
-   "share_measured": 0.7939,
-   "share_estimated": 0.0769,
-   "share_provisional": 0.1272
+   "share_days": 1.0,
+   "share_measured": 0.8993,
+   "share_estimated": 0.083,
+   "share_provisional": 0.0176
   }
  ]
 }

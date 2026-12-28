@@ -46,7 +46,12 @@ def main():
     s = session()
     coords_path = RAWDIR / "PegelAktuell.json"
     if args.refresh:
-        coords_path.write_bytes(get(s, f"{BASE}/PegelAktuell/json", pause=1).content)
+        # only the station's coordinates come from this list, so a saved copy will do when it is offline
+        # (404 on December 28, 2026)
+        try:
+            coords_path.write_bytes(get(s, f"{BASE}/PegelAktuell/json", pause=1).content)
+        except Exception as e:
+            print(f"  station list not refreshed, using the saved copy: {e!r}"[:200])
     require_cache(coords_path)
     feats = json.loads(coords_path.read_text())["features"]
     for gid, g in GAUGES.items():
